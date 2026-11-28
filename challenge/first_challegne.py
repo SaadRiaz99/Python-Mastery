@@ -1,6 +1,6 @@
 print("Saad Bin Riaz")
 
-marks = [25, 60, 87, 90, 11, 100, 75, 69, 99]
+marks = [25, 60, 87, 90, 11, 98, 75, 69, 99,32]
 total = 0
 passed = 0
 failed = 0
