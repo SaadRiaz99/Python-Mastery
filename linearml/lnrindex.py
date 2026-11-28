@@ -25,7 +25,7 @@ model.fit(X, y)
 
 # 3. Naye input ke liye prediction
 prediction = model.predict([[6000]])
-
-print("Weight:", round(model.coef_[0], 2))
-print("Intercept:", round(model.intercept_, 2))
-print("6 hours ke predicted marks:", round(prediction[0], 2))
+print("Predicted Sales:", prediction[00])
+print("Slope:", model.coef_[0])
+print("Intercept:", model.intercept_)
+print("Model Score:", model.score(X, y))
