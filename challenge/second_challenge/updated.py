@@ -1,13 +1,9 @@
+from pathlib import Path
 
-
-import numpy as np
 import pandas as pd
 
-
-
-df = pd.read_csv("data/Employe.csv")
-
-#print(df.head())
+data_file = Path(__file__).parent / "data" / "Employe.csv"
+df = pd.read_csv(data_file)
 
 increase_percent = {
     "Ali": 0.50,
@@ -16,21 +12,16 @@ increase_percent = {
     "Sara": 0.003,
 }
 
-# employee_increases = df["Name"].map(increase_percent).fillna(0)
-# df["Salary"] = df["Salary"] * (1 + employee_increases)
-# print(df)
 employee_increases = df["Name"].map(increase_percent).fillna(0)
+df["Salary"] = (df["Salary"] * (1 + employee_increases)).round(2)
 
-df["Salary"] = df["Salary"] * (1 + employee_increases)
-
-
-df["Salary"] = df["Salary"].round(2)
-df["Average Salary"] = df["Salary"].mean()
-decreament_salary = {
+decrement_amounts = {
     "Usman": 40000,
     "Sara": 1000,
     "Ali": 2000,
-    
 }
-df.loc[df["Name"] == "Usman", "Salary"] -= 40000
-print(df)
+employee_decrements = df["Name"].map(decrement_amounts).fillna(0)
+df["Salary"] = df["Salary"] - employee_decrements
+df["Average Salary"] = df["Salary"].mean()
+
+print(df.to_string(index=False))

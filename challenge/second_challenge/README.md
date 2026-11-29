@@ -93,3 +93,17 @@ After implementing the program in `main.py`, run it from this directory:
 ```bash
 python main.py
 ```
+
+## Extension: departments and expense categories
+
+The employee CSV also includes a `Department` column. Use it to practice
+grouping employee records, such as calculating the total or average salary
+for each department.
+
+The separate `data/Expenses.csv` file contains expenses with categories such
+as Groceries, Transport, Bills, and Healthcare. Try using pandas to:
+
+- Calculate the total spending for each category.
+- Find the category with the highest total.
+- Filter expenses by category.
+- Compare category totals against a budget you choose.
