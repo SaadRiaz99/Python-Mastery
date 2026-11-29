@@ -1,4 +1,4 @@
-print("Saad Bin Riaz")
+
 
 import numpy as np
 import pandas as pd
@@ -25,5 +25,12 @@ df["Salary"] = df["Salary"] * (1 + employee_increases)
 
 
 df["Salary"] = df["Salary"].round(2)
-df["Salary"] = df["Salary"].mean()
+df["Average Salary"] = df["Salary"].mean()
+decreament_salary = {
+    "Usman": 40000,
+    "Sara": 1000,
+    "Ali": 2000,
+    
+}
+df.loc[df["Name"] == "Usman", "Salary"] -= 40000
 print(df)
