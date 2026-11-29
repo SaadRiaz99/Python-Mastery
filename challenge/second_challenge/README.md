@@ -101,7 +101,11 @@ grouping employee records, such as calculating the total or average salary
 for each department.
 
 The separate `data/Expenses.csv` file contains expenses with categories such
-as Groceries, Transport, Bills, and Healthcare. Try using pandas to:
+as Groceries, Transport, Bills, and Healthcare. `EmployeeID` links each
+transaction to an employee's `ID`; `ExpenseID` uniquely identifies a
+transaction. The script groups expenses by employee before subtracting them
+from salary, so employees with multiple expenses get the correct total.
+Try using pandas to:
 
 - Calculate the total spending for each category.
 - Find the category with the highest total.
