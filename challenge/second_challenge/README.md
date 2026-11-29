@@ -88,11 +88,15 @@ program output.
 
 ## Run
 
-Run the practice script from this directory:
+Run the CLI portal from this directory:
 
 ```bash
-python updated.py
+python main.py
 ```
+
+Use the menu to view payroll details, expense totals by category, or annual
+leave balances. `main.py` handles the CLI, while `payroll.py` loads and
+calculates the data.
 
 ## Extension: payroll, leave, and expense analysis
 
