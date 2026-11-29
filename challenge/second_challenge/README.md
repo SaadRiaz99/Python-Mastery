@@ -88,17 +88,23 @@ program output.
 
 ## Run
 
-After implementing the program in `main.py`, run it from this directory:
+Run the practice script from this directory:
 
 ```bash
-python main.py
+python updated.py
 ```
 
-## Extension: departments and expense categories
+## Extension: payroll, leave, and expense analysis
 
-The employee CSV also includes a `Department` column. Use it to practice
-grouping employee records, such as calculating the total or average salary
-for each department.
+The employee CSV also includes `Department`, `AnnualIncrementPercent`, and
+`AnnualLeaveAllowance` columns. For example, an increment value of `5` means
+a 5% increase. The script calculates each employee's salary after the increase.
+
+The separate `data/Leaves.csv` file records leave requests. `EmployeeID`
+links a leave record to an employee's `ID`; `LeaveID` uniquely identifies a
+request. The script counts approved annual leave days and calculates each
+employee's remaining annual leave balance. Try grouping employees to
+calculate the total or average salary for each department.
 
 The separate `data/Expenses.csv` file contains expenses with categories such
 as Groceries, Transport, Bills, and Healthcare. `EmployeeID` links each
