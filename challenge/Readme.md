@@ -7,7 +7,7 @@ Goal: Improve Python coding skills, logical thinking, debugging, and problem-sol
 Challenge	Level	Main Focus	Marks
 01	Easy	Logic Building	40
 02	Medium	Functions & Debugging	40
-03	Hard	Problem Solving & OOP	40
+03	Hard	REST APIs & HTTP Integration	40
 Total			120
 🟢 Challenge 01 — Student Marks Analyzer
 
@@ -134,152 +134,21 @@ Remove an employee.
 Search for an employee.
 Handle an empty dictionary.
 Validate salary values.
-🔴 Challenge 03 — Personal Expense Tracker
+🔴 Challenge 03 — Python REST API Integration
 
 Level: Hard
-Concepts: OOP, Classes, Objects, Lists, Dictionaries, Functions, Error Handling, Problem Solving
+Concepts: HTTP, REST APIs, Requests, JSON, Query Parameters, Status Codes,
+Error Handling, Testing
 
-Problem Statement
+Build a command-line weather application that searches for a city and displays
+its current conditions and daily forecast by integrating two real API
+endpoints. Start with the no-key Open-Meteo APIs, then practise concepts such
+as headers, authentication, pagination, and building your own API in optional
+extensions.
 
-Build a command-line Personal Expense Tracker using Python.
-
-The application should allow users to manage their daily expenses.
-
-Required Features
-1. Add Expense
-
-Allow users to enter:
-
-Expense title.
-Amount.
-Category.
-Date.
-
-Example:
-
-text
-Title: Lunch
-Amount: 500
-Category: Food
-Date: 2026-11-29
-
-2. View All Expenses
-
-Display all saved expenses.
-
-text
-1. Lunch - 500 - Food
-2. Transport - 300 - Travel
-3. Internet - 2000 - Bills
-
-3. Calculate Total Expenses
-
-Calculate the total amount spent.
-
-4. Category-wise Analysis
-
-Calculate expenses for each category.
-
-text
-Food: 500
-Travel: 300
-Bills: 2000
-
-5. Search Expenses
-
-Search expenses using their title or category.
-
-6. Delete Expense
-
-Allow users to delete an expense.
-
-7. Monthly Expense Report
-
-Display the total expenses for a selected month.
-
-8. Budget Management
-
-Allow users to set a monthly budget.
-
-Display:
-
-Total budget.
-Total expenses.
-Remaining budget.
-Budget exceeded warning.
-Required OOP Structure
-
-Create an Expense class:
-
-python
-class Expense:
-    def __init__(self, title, amount, category, date):
-        pass
-
-
-Create an ExpenseTracker class:
-
-python
-class ExpenseTracker:
-    def __init__(self):
-        pass
-
-    def add_expense(self):
-        pass
-
-    def view_expenses(self):
-        pass
-
-    def calculate_total(self):
-        pass
-
-    def category_analysis(self):
-        pass
-
-    def search_expense(self):
-        pass
-
-    def delete_expense(self):
-        pass
-
-    def monthly_report(self):
-        pass
-
-    def set_budget(self):
-        pass
-
-Application Menu
-text
-========== EXPENSE TRACKER ==========
-
-1. Add Expense
-2. View Expenses
-3. Calculate Total
-4. Category Analysis
-5. Search Expense
-6. Delete Expense
-7. Monthly Report
-8. Set Monthly Budget
-9. Exit
-
-Choose an option:
-
-Rules
-Use classes and objects.
-Use separate methods for each operation.
-Use lists or dictionaries to store expenses.
-Handle invalid user input.
-Handle negative expense amounts.
-Handle missing search results.
-Use appropriate exception handling.
-Keep your code organized and readable.
-Bonus Tasks
-Save expenses in a JSON file.
-Load expenses when the program starts.
-Add expense editing functionality.
-Export reports to CSV.
-Add unit tests.
-Create a simple graphical interface.
+The full project brief, endpoint details, learning stages, error cases, test
+requirements, extensions, and evaluation rubric are in
+`third_challenge/README.md`.
 📊 Evaluation Criteria
 
 Each challenge will be evaluated on the following criteria:
@@ -315,12 +184,11 @@ Submit for review.
 Score: ___ / 40
 
 Challenge 03
-Understand OOP concepts.
-Design classes.
-Implement required methods.
-Build application menu.
-Handle errors.
-Test the complete application.
+Understand the request-response flow.
+Explore the geocoding and forecast endpoints.
+Build and test the API client.
+Handle HTTP, network, JSON, and input errors.
+Build the command-line menu.
 Submit for review.
 
 Score: ___ / 40
@@ -342,7 +210,7 @@ Convert problem statements into logical steps.
 Write Python code independently.
 Understand and use functions effectively.
 Work with lists and dictionaries.
-Understand basic Object-Oriented Programming.
+Understand how Python clients integrate with REST APIs.
 Identify and fix common programming bugs.
 Handle edge cases and invalid inputs.
 Build small real-world Python applications.
