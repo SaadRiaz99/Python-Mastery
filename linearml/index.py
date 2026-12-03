@@ -1,35 +1,12 @@
-import pandas as pd
+import numpy as np
 from sklearn.linear_model import LinearRegression
-from sklearn.metrics import mean_absolute_error,r2_score
 
-data = {
-    'Name': ['Ali', 'Ayesha', 'Hamza', 'Sara', 'Zainab', 'Saad Bin Riaz'],
-    'Attendance_Percentage': [90, 85, 75, 95, 80, 88],
-    'Study_Hours': [3, 2, 4, 5, 3, 4],
-    'Practice_Hours': [2, 1.5, 3, 4, 2.5, 3.5]
-}
-
-df = pd.DataFrame(data)
-X = df[['Study_Hours', 'Attendance_Percentage']]
-y = df['Practice_Hours']
+# Training data
+X = np.array([[500], [700], [900], [1100], [1300]])
+y = np.array([50, 70, 90, 110, 130])
 
 model = LinearRegression()
-dt = model.fit(X, y)
-# new_data = pd.DataFrame([[4, 90]], columns=['Study_Hours', 'Attendance_Percentage'])
-# prediction = dt.predict(
-#     new_data
-# )
-# print(prediction)
-# print(df)
-# df["Name"] = df["Name"].str.upper()
-# print("Data")
-# print(df.to_string(index=False))
-# print(df.isnull().sum())
-y_pred = dt.predict(X)
+model.fit(X, y)
 
-# 4. Calculate metrics
-mae = mean_absolute_error(y, y_pred)
-r2 = r2_score(y, y_pred)
-
-print(f"Mean Absolute Error: {mae:.2f} hours")
-print(f"R-squared Score: {r2:.2f}")
+prediction = model.predict([[1000]])
+print(f"Prediction for House with Area 1000 sq ft: {prediction[0]}")
