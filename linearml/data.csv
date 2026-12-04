@@ -1,6 +1,4 @@
 Student_ID,Name,Age,Department,Marks,Attendance_Percent,Experience_Years,Gender,Session
-101,Ali,20,IT,85,90,1,Male,Morning
-107,Sumaiya Rani,22,Sales,87,85,4,Female,Evening
 102,Ayesha,21,HR,92,95,2,Female,Evening
 103,Hamza,22,IT,78,80,1,Male,Morning
 104,Sara,20,Sales,88,92,0,Female,Evening
@@ -24,4 +22,4 @@ Student_ID,Name,Age,Department,Marks,Attendance_Percent,Experience_Years,Gender,
 122,Shahzaib,24,HR,71,79,4,Male,Morning
 123,Amna,21,Sales,84,87,1,Female,Evening
 124,Farhan,23,IT,79,83,2,Male,Morning
-125,Iqra,22,HR,88,91,3,Female,Eveningr
+125,Iqra,22,HR,88,91,3,Female,Evening
