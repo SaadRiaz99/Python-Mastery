@@ -7,8 +7,13 @@ y = np.array([300, 100, 500, 400, 1000])
 
 model = LinearRegression()
 model.fit(X, y)
+prediction = model.predict(X)
+print("Total price" ,y)
+print("Predicted price" ,prediction)
 
 print("Coefficient:", model.coef_[0])
 print("Intercept:", model.intercept_)
 print("Prediction for 6 kg:", model.predict([[6]])[0])
+print("Mean Squared Error:", mean_squared_error(y, prediction))
+print("R-squared:", r2_score(y, prediction))
 # print(model.predict([[1500]]))
