@@ -68,3 +68,9 @@ a = collect_errors("KeyError")
 b = collect_errors("IndexError")
 c = collect_errors("NoneTypeError")
 print(len(c))
+
+def set_discount(discount : int | float = None):
+    discount = discount * 0.10
+    return discount
+
+print(set_discount(0))
