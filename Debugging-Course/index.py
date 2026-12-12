@@ -58,19 +58,43 @@
 # print(count_passing([20, 60, 70], 50))
 
 
-def collect_errors(err, bucket=[None]):
-    if bucket[0] is None:
-        bucket.clear()
-    bucket.append(err)
-    return bucket
+# def collect_errors(err, bucket=[None]):
+#     if bucket[0] is None:
+#         bucket.clear()
+#     bucket.append(err)
+#     return bucket
 
-a = collect_errors("KeyError")
-b = collect_errors("IndexError")
-c = collect_errors("NoneTypeError")
-print(len(c))
+# a = collect_errors("KeyError")
+# b = collect_errors("IndexError")
+# c = collect_errors("NoneTypeError")
+# print(len(c))
 
-def set_discount(discount : int | float = None):
-    discount = discount * 0.10
-    return discount
+# def set_discount(discount : int | float = None):
+#     total_price = 1000
+#     if discount is None:
+#         discount = 0
+#     # totaldiscount = discount * discount
+#     totaldiscount = discount / 100 * total_price
+#     totalp_price = total_price - totaldiscount
+#     return totaldiscount
 
-print(set_discount(0))
+# print(set_discount(0))
+
+
+#Day 4 Task
+import logging
+
+logging.basicConfig(
+    level=logging.DEBUG,
+    format="%(asctime)s | %(levelname)s | %(message)s"
+)
+
+def process_order(order_id, amount):
+    logging.info(f"Processing order {order_id}")
+    if amount <= 0:
+        logging.warning(f"Invalid amount {amount} for order {order_id}")
+        return None
+    logging.debug(f"Order {order_id} approved with amount {amount}")
+    return amount
+
+process_order(101, 0)
