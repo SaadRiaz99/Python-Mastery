@@ -9,7 +9,8 @@ print(calc_net_salary(60000))
 #Day 2 Task
 profiles = {
     "u1": {"name": "Zain", "tags": ["python", "api"]},
-    "u2": {"name": "Hina", "tags": []}
+    "u2": {"name": "Hina", "tags": ["python", "api", "django"]},
+    "u3": {"name": "Hina", "tags": [    "python", "api", "django"]},
 }
 
 def first_tag(user_id):
