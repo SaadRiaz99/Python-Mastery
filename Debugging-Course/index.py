@@ -19,3 +19,40 @@ def first_tag(user_id):
 
 print(first_tag("u2"))
 print(first_tag("u3"))
+
+#Day 3 Task
+def add_task(task, tasks=[]):
+    tasks.append(task)
+    return tasks
+
+print(add_task("Read notes"))
+print(add_task("Practice Python"))
+
+
+
+def add_task(task, tasks=None):
+    if tasks is None:
+        tasks = []
+    tasks.append(task)
+    return tasks
+
+
+def sum_1_to_n(n):
+    total = 0
+    for i in range(1, n):
+        total += i
+    return total
+
+print(sum_1_to_n(5))
+
+
+
+#Practice Task Day 3
+def count_passing(scores, pass_mark=50):
+    passed = 0
+    for score in scores:
+        if score >= pass_mark:
+            passed += 1
+    return passed
+
+print(count_passing([20, 60, 70], 50))
