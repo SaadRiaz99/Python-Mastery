@@ -5,3 +5,16 @@ def calc_net_salary(basic_pay, bonus=5000):
     return round(net, 2)
 
 print(calc_net_salary(60000))
+
+#Day 2 Task
+profiles = {
+    "u1": {"name": "Zain", "tags": ["python", "api"]},
+    "u2": {"name": "Hina", "tags": []}
+}
+
+def first_tag(user_id):
+    user = profiles[user_id]
+    return user["tags"][0].upper()
+
+print(first_tag("u2"))
+print(first_tag("u3"))
