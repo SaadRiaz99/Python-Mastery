@@ -50,6 +50,7 @@ Start with Day 1 and solve in order. The assertions are your built-in checks: no
 
 After the Python foundation and required revisions, continue with:
 
+- [Standalone custom API debugging challenge](fastapi_custom_api_challenge/README.md)
 - [FastAPI Phase curriculum](fastapi_phase/README.md)
 - [How to analyse mistakes like an engineer](fastapi_phase/ENGINEER_ANALYSIS.md)
 - [FastAPI Phase progress](fastapi_phase/PROGRESS.md)

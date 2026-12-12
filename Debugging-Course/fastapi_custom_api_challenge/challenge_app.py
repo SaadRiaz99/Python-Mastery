@@ -6,7 +6,9 @@ Use the validation details and HTTP responses to locate each defect.
 
 from fastapi import FastAPI
 from pydantic import BaseModel
-
+from fastapi import FastAPI, HTTPException, status
+from pydantic import BaseModel, Field
+from schemas import EnrollmentResponse,EnrollmentCreate
 app = FastAPI(title="Enrollment Debug Challenge")
 enrollments: dict[int, dict] = {}
 
@@ -22,8 +24,15 @@ def health():
     return {"status": "ok"}
 
 
-@app.post("/enrollments")
-def create_enrollment(payload: EnrollmentCreate):
+@app.post("/enrollments",
+          response_model= EnrollmentResponse,
+          status_code=201)
+def create_enrollment(payload: EnrollmentCreate) -> EnrollmentResponse:
+    if any(item["email"] == payload.email for item in enrollments.values()):
+        raise HTTPException(
+            status_code=status.HTTP_409_CONFLICT,
+            detail="Email is already enrolled",
+        )
     enrollment_id = len(enrollments) + 1
     enrollment = {"id": enrollment_id, **payload.model_dump()}
     enrollments[enrollment_id] = enrollment
