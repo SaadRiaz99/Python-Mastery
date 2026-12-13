@@ -45,5 +45,5 @@ def scale(value , multiplier :int = 7):
 
 # print(scale(10))
 print(multiplier)
-print(scale(10))
+print(scale(10 , 5))
 print(multiplier)
