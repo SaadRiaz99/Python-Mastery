@@ -1,11 +1,41 @@
 """Working course-enrollment API."""
 
+import json
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException, status
 
 from schemas import EnrollmentCreate, EnrollmentResponse
 
 app = FastAPI(title="Enrollment API")
-enrollments: dict[int, EnrollmentResponse] = {}
+DATA_FILE = Path(__file__).with_name("practice_enrollment.json")
+
+
+def save_enrollments() -> None:
+    records = [enrollment.model_dump() for enrollment in enrollments.values()]
+    temporary_file = DATA_FILE.with_suffix(".json.tmp")
+    temporary_file.write_text(
+        json.dumps(records, indent=2, ensure_ascii=False) + "\n",
+        encoding="utf-8",
+    )
+    temporary_file.replace(DATA_FILE)
+
+
+def load_enrollments() -> dict[int, EnrollmentResponse]:
+    if not DATA_FILE.exists():
+        return {}
+
+    records = json.loads(DATA_FILE.read_text(encoding="utf-8"))
+    if not isinstance(records, list):
+        raise ValueError(f"{DATA_FILE.name} must contain a JSON array")
+
+    return {
+        record["id"]: EnrollmentResponse.model_validate(record)
+        for record in records
+    }
+
+
+enrollments = load_enrollments()
 
 
 @app.get("/health")
@@ -28,6 +58,7 @@ def create_enrollment(payload: EnrollmentCreate) -> EnrollmentResponse:
     enrollment_id = max(enrollments, default=0) + 1
     enrollment = EnrollmentResponse(id=enrollment_id, **payload.model_dump())
     enrollments[enrollment_id] = enrollment
+    save_enrollments()
     return enrollment
 
 

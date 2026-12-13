@@ -1,0 +1,62 @@
+[
+  {
+    "id": 1,
+    "student_name": "Ali Khan",
+    "course": "Python",
+    "email": "ali@example.com"
+  },
+  {
+    "id": 2,
+    "student_name": "Sara Ahmed",
+    "course": "FastAPI",
+    "email": "sara@example.com"
+  },
+  {
+    "id": 3,
+    "student_name": "Usman Ali",
+    "course": "Data Science",
+    "email": "usman@example.com"
+  },
+  {
+    "id": 4,
+    "student_name": "Hira Noor",
+    "course": "Machine Learning",
+    "email": "hira@example.com"
+  },
+  {
+    "id": 5,
+    "student_name": "Bilal Hassan",
+    "course": "Python",
+    "email": "bilal@example.com"
+  },
+  {
+    "id": 6,
+    "student_name": "Ayesha Tariq",
+    "course": "JavaScript",
+    "email": "ayesha@example.com"
+  },
+  {
+    "id": 7,
+    "student_name": "Hamza Raza",
+    "course": "FastAPI",
+    "email": "hamza@example.com"
+  },
+  {
+    "id": 8,
+    "student_name": "Zara Malik",
+    "course": "SQL",
+    "email": "zara@example.com"
+  },
+  {
+    "id": 9,
+    "student_name": "Omar Farooq",
+    "course": "Python",
+    "email": "omar@example.com"
+  },
+  {
+    "id": 10,
+    "student_name": "Mariam Javed",
+    "course": "DevOps",
+    "email": "mariam@example.com"
+  }
+]
