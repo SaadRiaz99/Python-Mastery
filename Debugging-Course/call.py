@@ -27,10 +27,11 @@
 
 # print(countdown(5))
 
-
+# Day 5 Thrill
 def fact(n):
     if n == 0:
         return 1
-    return n * fact(n + 1)
-
-print(fact(3))
+    return n * fact(n - 1)
+    # print(f"fact({n}) = {a}")
+    # return a
+print(fact(5))
