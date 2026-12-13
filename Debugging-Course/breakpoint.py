@@ -44,3 +44,21 @@ def apply_bonus(salaries):
 #:r (Return): Current function ke return hone tak execute karo.
 #:
 #:q (Quit): Debugger band karke bahar niklo.
+
+
+
+
+def calculate_cart(items):
+    subtotal = 0
+    for item in items:
+        price = item["price"] * item["qty"]
+        breakpoint()
+        subtotal += price
+    return subtotal
+
+cart = [
+    {"name": "Book", "price": 500, "qty": 2},
+    {"name": "Pen", "price": 100, "qty": 3},
+]
+
+final_amount = calculate_cart(cart)
