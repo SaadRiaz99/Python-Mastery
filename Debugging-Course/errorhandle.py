@@ -30,10 +30,10 @@ data ={
 }
 df = pd.DataFrame(data)
 
-def get_city(payload = df, Data = df):
+def get_city(payload = df ):
     try:
-        return payload["user"]["city"]
+        return payload["name"]["age"]["city"].values[0]
     except KeyError:
         return "Not Found"
 
-print(get_city({"user": {"city": "Lahore"}}))
+print(get_city())
