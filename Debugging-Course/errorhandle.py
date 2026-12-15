@@ -24,15 +24,15 @@
 import pandas as pd
 
 data ={
-    "name": ["Ali", "Ahmed", "Ayesha"],
-    "age": [25, 30, 22],
-    "city": ["Lahore", "Karachi", "Islamabad"]
+    "name": ["Ali", "Ahmed", "Ayesha" ,"Saad Bin Riaz"],
+    "age": [25, 30, 22, 19],
+    "city": ["Lahore", "Karachi", "Islamabad", "Jhang"]
 }
 df = pd.DataFrame(data)
 
 def get_city(payload = df ):
     try:
-        return payload["name"]["age"]["city"].values[0]
+        return payload[["name", "age", "city"]].iloc[3]
     except KeyError:
         return "Not Found"
 
