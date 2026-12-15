@@ -10,7 +10,7 @@ from model import (
 app = FastAPI(
     name="Grocery Store API",
     description="API for managing grocery store orders",
-    version="1.0.0"
+    version="1.0.0",
 )
 
 
