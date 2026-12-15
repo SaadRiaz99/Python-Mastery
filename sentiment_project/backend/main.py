@@ -13,11 +13,12 @@ app = FastAPI(
     version="1.0.0",
 )
 
+create_tables()
+
 
 class Order(BaseModel):
-    product_name: str
+    product_id: int
     quantity: int
-    total_price: float
 
 
 @app.get("/")
