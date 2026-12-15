@@ -8,7 +8,7 @@ from model import (
     get_orders
 )
 app = FastAPI(
-    name="Grocery Store API",
+    title="Grocery Store API",
     description="API for managing grocery store orders",
     version="1.0.0",
 )
