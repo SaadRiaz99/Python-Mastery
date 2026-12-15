@@ -21,9 +21,18 @@
 
 
 #Day6
-def get_city(payload):
+import pandas as pd
+
+data ={
+    "name": ["Ali", "Ahmed", "Ayesha"],
+    "age": [25, 30, 22],
+    "city": ["Lahore", "Karachi", "Islamabad"]
+}
+df = pd.DataFrame(data)
+
+def get_city(payload = df, Data = df):
     try:
-        return payload["user"]["citty"]
+        return payload["user"]["city"]
     except KeyError:
         return "Not Found"
 
