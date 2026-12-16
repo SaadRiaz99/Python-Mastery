@@ -12,13 +12,13 @@ def apply_tax(amount, rate):
     total = amount + amount * rate
     assert total >= amount, "Total must not be less than base amount."
     return total
+print(apply_tax(100, 0.1))  # Trap 1: assertion failure
 
+# # logging
+# import logging
 
-# logging
-import logging
-
-logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
-logging.info("Program started")
-logging.warning("Low memory")
-logging.error("File not found")
-logging.critical("System failure")   # Dikhega
+# logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
+# logging.info("Program started")
+# logging.warning("Low memory")
+# logging.error("File not found")
+# logging.critical("System failure")   # Dikhega
