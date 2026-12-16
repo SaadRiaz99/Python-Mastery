@@ -4,7 +4,7 @@ path = pl.Path(__file__).parent / "notes.txt"
 with path.open("r", encoding="utf-8") as file:
     content = file.read()
 
-print(content) 
+# print(content) 
 # s isinstance    
 def apply_tax(amount, rate):
     if rate < 0:
@@ -12,3 +12,13 @@ def apply_tax(amount, rate):
     total = amount + amount * rate
     assert total >= amount, "Total must not be less than base amount."
     return total
+
+
+# logging
+import logging
+
+logging.basicConfig(level=logging.WARNING, format="%(levelname)s: %(message)s")
+logging.info("Program started")
+logging.warning("Low memory")
+logging.error("File not found")
+logging.critical("System failure")   # Dikhega
