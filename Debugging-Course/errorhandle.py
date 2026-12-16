@@ -20,20 +20,41 @@
 # print(apply_discount(350000, 60))
 
 
-#Day6
-import pandas as pd
+# #Day6
+# import pandas as pd
 
-data ={
-    "name": ["Ali", "Ahmed", "Ayesha" ,"Saad Bin Riaz"],
-    "age": [25, 30, 22, 19],
-    "city": ["Lahore", "Karachi", "Islamabad", "Jhang"]
-}
-df = pd.DataFrame(data)
+# data ={
+#     "name": ["Ali", "Ahmed", "Ayesha" ,"Saad Bin Riaz"],
+#     "age": [25, 30, 22, 19],
+#     "city": ["Lahore", "Karachi", "Islamabad", "Jhang"]
+# }
+# df = pd.DataFrame(data)
 
-def get_city(payload = df ):
+# def get_city(payload = df ):
+#     try:
+#         return payload[["name", "age", "city"]].iloc[3]
+#     except KeyError:
+#         return "Not Found"
+
+# print(get_city())
+
+
+
+# # Day 6 last test
+
+def process_order(order, discount_pct :int = 0):
+    if discount_pct < 0 or discount_pct > 100:
+        raise ValueError("Discount percentage must be between 0 and 100.")
+
     try:
-        return payload[["name", "age", "city"]].iloc[3]
+        raw_price = order["item"]["price"]
+        qty = order["item"]["qty"]
+        total = raw_price * qty
+        final_amount = total - (total * discount_pct / 100)
+        return final_amount          # Trap 1: typo inside try block
     except KeyError:
-        return "Not Found"
+        return "Missing order data"
+    finally:
+        print("Order processed")        # Trap 2: return inside finally
 
-print(get_city())
+print(process_order({"item": {"price": 100, "qty": 2}}, discount_pct=10))
