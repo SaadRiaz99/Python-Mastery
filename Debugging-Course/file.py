@@ -26,6 +26,8 @@ path = pl.Path(__file__).parent / "notes.txt"
 file_name = "notes.txt"
 #Day-06 Mock Test
 def read_non_empty_lines(path):
+    path = pl.Path(path)
+
     try:
         with path.open("r", encoding="utf-8") as f:
             lines = [line.strip() for line in f if line.strip()]
@@ -33,9 +35,12 @@ def read_non_empty_lines(path):
         with path.open("w", encoding="utf-8") as f:
             pass
         raise FileNotFoundError(f"File not found: {path}")
-    
-        lines = [line.strip() for line in f if line.strip()]
-    assert len(lines) > 0, "File has no non-empty lines"
+
+    if not lines:
+        raise ValueError("File has no non-empty lines")
     return lines
 
-read_non_empty_lines("notes.txt")  # Trap 2: assertion failure
+# print(read_non_empty_lines("notes.txt")) 
+
+for line in read_non_empty_lines("notes.txt"):
+    print(line)  # Trap 2: assertion failure
