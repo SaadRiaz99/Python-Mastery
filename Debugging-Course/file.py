@@ -1,6 +1,6 @@
-# import pathlib as pl
+import pathlib as pl
 
-# path = pl.Path(__file__).parent / "notes.txt"
+path = pl.Path(__file__).parent / "notes.txt"
 # with path.open("r", encoding="utf-8") as file:
 #     content = file.read()
 
@@ -23,14 +23,14 @@
 # logging.error("File not found")
 # logging.critical("System failure")   # Dikhega
 
-
+file_name = "notes.txt"
 #Day-06 Mock Test
 def read_non_empty_lines(path):
     try:
-        with open(path, "r", encoding="utf-8") as f:
+        with path.open("r", encoding="utf-8") as f:
             lines = [line.strip() for line in f if line.strip()]
     except FileNotFoundError:
-        with open(path, "w", encoding="utf-8") as f:
+        with path.open("w", encoding="utf-8") as f:
             pass
         raise FileNotFoundError(f"File not found: {path}")
     
