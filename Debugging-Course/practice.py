@@ -5,19 +5,19 @@ import numpy as np
 
 raw_data = {
     "Employee": [
-        {"name": "Alice", "employee_id": 1},
-        {"name": "Bob", "employee_id": 2},
-        {"name": "Charlie", "employee_id": 3},
+        {"name": "Alice", "employee_id": 1 , "Salary": float(50000.0)},
+        {"name": "Bob", "employee_id": 2, "Salary": float(75000.0)},
+        {"name": "Charlie", "employee_id": 3, "Salary": float(25000.0)},
     ],
     "Manager": [
-        {"name": "David", "department": "Sales"},
-        {"name": "Eve", "department": "Marketing"},
-        {"name": "Frank", "department": "Finance"},
+        {"name": "David", "department": "Sales", "Salary": float(80000.0)},
+        {"name": "Eve", "department": "Marketing", "Salary": float(85000.0)},
+        {"name": "Frank", "department": "Finance", "Salary": float(88000.0)},
     ],
     "Owner": [
-        {"name": "Saad", "owner_id": 1},
-        {"name": "Hannah", "owner_id": 2},
-        {"name": "Sarah", "owner_id": 3},
+        {"name": "Saad", "owner_id": 1, "Salary": float(400000.0)},
+        {"name": "Hannah", "owner_id": 2, "Salary": float(500000.0)},
+        {"name": "Sarah", "owner_id": 3, "Salary": float(200000.0)},
     ]   
 
 }
@@ -62,4 +62,4 @@ class SalaryCalculator:
         elif isinstance(owner, Manager):
             salary = 80000.0  # Base salary for managers
         return salary
-# class BonusCalculator:
+class BonusCalculator:
