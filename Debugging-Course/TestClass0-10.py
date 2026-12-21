@@ -8,10 +8,12 @@ def bump_counter(counter : int = counter ):
     return counter
 print(bump_counter())  # UnboundLocalError: local variable 'counter' referenced before assignment
 
-# # 2) Mutable default argument trap
-# def append_tag(tag, tags=[]):
-#     tags.append(tag)
-#     return tags
+# 2) Mutable default argument trap
+def append_tag(tag, tags : list = []):
+    tags.append(tag)
+    return tags
+print(append_tag("python"))  # ['python']
+print(append_tag("debug"))   # ['python', 'debug']  <- Not a
 
 # # 3) finally override trap
 # def status_code():
