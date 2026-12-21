@@ -15,12 +15,14 @@ def append_tag(tag, tags : list = []):
 print(append_tag("python"))  # ['python']
 print(append_tag("debug"))   # ['python', 'debug']  <- Not a
 
-# # 3) finally override trap
-# def status_code():
-#     try:
-#         return 200
-#     finally:
-#         return 500
+# 3) finally override trap
+def status_code():
+    try:
+        return 200
+    finally:
+        print("Cleanup operation")
+
+print(status_code())  # 500  <- Not a trap!
 
 # # 4) Shallow copy / aliasing trap
 # config = {"db": {"host": "localhost"}, "ports": [5432]}
