@@ -1,0 +1,53 @@
+import copy
+from pathlib import Path
+
+# 1) Scope trap (UnboundLocalError)
+counter = 10
+def bump_counter():
+    counter += 1
+    return counter
+
+# 2) Mutable default argument trap
+def append_tag(tag, tags=[]):
+    tags.append(tag)
+    return tags
+
+# 3) finally override trap
+def status_code():
+    try:
+        return 200
+    finally:
+        return 500
+
+# 4) Shallow copy / aliasing trap
+config = {"db": {"host": "localhost"}, "ports": [5432]}
+backup = config.copy()
+backup["db"]["host"] = "prod-db"
+backup["ports"].append(6432)
+
+# 5) Index-shift mutation + generator exhaustion
+items = [1, 2, 3, 4, 5, 6]
+stream = (x * 10 for x in items if x % 2 == 0)
+for x in items:
+    if x % 2 == 0:
+        items.remove(x)
+
+# 6) Safe file read + fail loudly (no broad except swallow)
+def read_notes(file_path="notes.txt"):
+    p = Path(file_path)
+    if not p.exists():
+        raise FileNotFoundError(f"Missing notes file: {p}")
+    lines = [line.strip() for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not lines:
+        raise ValueError("notes.txt is empty")
+    return lines
+
+# 7) 2-Mark Twist Logic: Implement safe_collect_unique(stream)
+# Rules:
+# - Consume any single-use iterable/generator once safely
+# - Skip None and blank/whitespace-only strings
+# - Deduplicate while preserving first-seen order
+# - Do not mutate the caller's input
+def safe_collect_unique(stream):
+    # TODO: apni logic yahan likho
+    raise NotImplementedError
