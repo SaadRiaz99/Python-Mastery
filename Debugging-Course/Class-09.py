@@ -1,35 +1,42 @@
-original = [[1, 2], [3, 4]]
-alias = original            # Same list
-shallow = original.copy()   # Outer list new, inner lists still shared!
+# original = [[1, 2], [3, 4]]
+# alias = original            # Same list
+# shallow = original.copy()   # Outer list new, inner lists still shared!
 
-shallow.append(99)
-shallow.insert(2, 19)
-print(original)   # [[1, 2], [3, 4]]  <- Not a trap!
-print(shallow)    # [[1, 2], [3, 4], 99]  <- Not a trap!
+# shallow.append(99)
+# shallow.insert(2, 19)
+# print(original)   # [[1, 2], [3, 4]]  <- Not a trap!
+# print(shallow)    # [[1, 2], [3, 4], 99]  <- Not a trap!
 
 
-# Day09 drill
-default_config = {"mode": "dev", "flags": ["debug"]}
+# # Day09 drill
+# default_config = {"mode": "dev", "flags": ["debug"]}
 
-def make_user_config(base):
-    cfg = base.copy()
-    cfg["flags"].append("beta")
-    return cfg
+# def make_user_config(base):
+#     cfg = base.copy()
+#     cfg["flags"].append("beta")
+#     return cfg
 
-user_cfg = make_user_config(default_config)
-print("Default:", default_config)
-print("User:", user_cfg)
+# user_cfg = make_user_config(default_config)
+# print("Default:", default_config)
+# print("User:", user_cfg)
 
 
 import copy
 
-default_config = {"mode": "dev", "flags": ["debug"]}
+default_config = {
+    "mode": ["dev"],
+    "flags": ["debug"]
+}
 
 def make_user_config(base: dict) -> dict:
     cfg = copy.deepcopy(base)
-    cfg["flags"].append("beta")
+    cfg["mode"].append("beta")
     return cfg
 
 user_cfg = make_user_config(default_config)
-print("Default:", default_config)  # {'mode': 'dev', 'flags': ['debug']}
-print("User:", user_cfg)          # {'mode': 'dev', 'flags': ['debug', 'beta']}
+
+print("Default:", default_config)
+print("User:", user_cfg)        # {'mode': 'dev', 'flags': ['debug', 'beta']}
+
+
+# lasttest
