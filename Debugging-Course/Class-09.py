@@ -35,8 +35,18 @@ def make_user_config(base: dict) -> dict:
 
 user_cfg = make_user_config(default_config)
 
-print("Default:", default_config)
-print("User:", user_cfg)        # {'mode': 'dev', 'flags': ['debug', 'beta']}
+# print("Default:", default_config)
+# print("User:", user_cfg)        # {'mode': 'dev', 'flags': ['debug', 'beta']}
 
 
 # lasttest
+import copy
+
+base = {"users": [{"name": "Ali"}]}
+shallow = base.copy()
+deep = copy.deepcopy(base)
+
+shallow["users"][0]["name"] = "Bilal"
+deep["users"][0]["name"] = "Zain"
+
+print(base["users"][0]["name"])
