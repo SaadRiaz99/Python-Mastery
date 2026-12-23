@@ -24,18 +24,23 @@ def status_code():
 
 print(status_code())  # 500  <- Not a trap!
 
-# # 4) Shallow copy / aliasing trap
-# config = {"db": {"host": "localhost"}, "ports": [5432]}
-# backup = config.copy()
-# backup["db"]["host"] = "prod-db"
-# backup["ports"].append(6432)
+# 4) Shallow copy / aliasing trap
+config = {"db": {"host": "localhost"}, "ports": [5432]}
+backup = config.copy()
+shallow_copy = copy.deepcopy(config)
+backup["db"]["host"] = "prod-db"
+backup["ports"].append(6432)
+shallow_copy["db"]["host"] = "staging-db"
+shallow_copy["ports"].append(7432)
+print(config)        # {'db': {'host': 'prod-db'}, 'ports': [5432, 6432]}  <- Not a trap!
+print(shallow_copy)  # {'db': {'host': 'staging-db'}, 'ports': [5432, 7432]}  <- Not a trap!
 
-# # 5) Index-shift mutation + generator exhaustion
-# items = [1, 2, 3, 4, 5, 6]
-# stream = (x * 10 for x in items if x % 2 == 0)
-# for x in items:
-#     if x % 2 == 0:
-#         items.remove(x)
+# 5) Index-shift mutation + generator exhaustion
+items = [1, 2, 3, 4, 5, 6]
+stream = (x * 10 for x in items if x % 2 == 0)
+for x in items:
+    if x % 2 == 0:
+        items.remove(x)
 
 # # 6) Safe file read + fail loudly (no broad except swallow)
 # def read_notes(file_path="notes.txt"):
