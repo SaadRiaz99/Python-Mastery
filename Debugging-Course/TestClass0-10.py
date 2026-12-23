@@ -1,5 +1,5 @@
 # import copy
-# from pathlib import Path
+from pathlib import Path
 
 # # 1) Scope trap (UnboundLocalError)
 # counter = 10
@@ -41,17 +41,17 @@ stream = (x * 10 for x in items if x % 2 == 0)
 for x in items:
     if x % 2 != 0:
         items.remove(x)
-print(list(stream))  # [20, 40]  <- Not a trap!
-# # 6) Safe file read + fail loudly (no broad except swallow)
-# def read_notes(file_path="notes.txt"):
-#     p = Path(file_path)
-#     if not p.exists():
-#         raise FileNotFoundError(f"Missing notes file: {p}")
-#     lines = [line.strip() for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
-#     if not lines:
-#         raise ValueError("notes.txt is empty")
-#     return lines
-
+# print(list(stream))  # [20, 40]  <- Not a trap!
+# 6) Safe file read + fail loudly (no broad except swallow)
+def read_notes(file_path="notes.txt"):
+    p = Path(file_path)
+    if not p.exists():
+        raise FileNotFoundError(f"Missing notes file: {p}")
+    lines = [line.strip() for line in p.read_text(encoding="utf-8").splitlines() if line.strip()]
+    if not lines:
+        raise ValueError("notes.txt is empty")
+    return lines
+print(read_notes())  # ['Note 1', 'Note 2', 'Note 3']  <- Not a trap!
 # # 7) 2-Mark Twist Logic: Implement safe_collect_unique(stream)
 # # Rules:
 # # - Consume any single-use iterable/generator once safely
