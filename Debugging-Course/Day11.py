@@ -9,3 +9,7 @@ print([fn() for fn in actions])  # [99, 99, 99]
 #
 actions = [lambda val=x: val for x in [10, 20, 30]]
 print([fn() for fn in actions])  # [10, 20, 30]
+
+callbacks = []
+for factor in [1, 2, 3]:
+    callbacks.append(lambda n: n * factor)
