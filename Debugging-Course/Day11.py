@@ -12,6 +12,6 @@
 
 callbacks = []
 for factor in [1, 2 , 3]:
-    callbacks.append(lambda n: n * factor)
+    callbacks.append(lambda n, f = factor : n*f)
 
-print([fn(0) for fn in callbacks])  # [30, 30, 30]  <- Not a trap!
+print([fn(5) for fn in callbacks])  # [30, 30, 30]  <- Not a trap!
