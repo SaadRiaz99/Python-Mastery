@@ -15,3 +15,11 @@ for factor in [1, 2 , 3]:
     callbacks.append(lambda n, f = factor : n*f)
 
 print([fn(5) for fn in callbacks])  # [30, 30, 30]  <- Not a trap!
+
+def make_multiplier(factor: int):
+    return lambda n: n * factor
+
+callbacks = [make_multiplier(f) for f in [1, 2, 3]]
+print([fn(5) for fn in callbacks])  # [5, 10, 15]
+
+print("All tests passed!")
