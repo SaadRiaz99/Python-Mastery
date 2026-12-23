@@ -51,13 +51,40 @@ def read_notes(file_path="notes.txt"):
     if not lines:
         raise ValueError("notes.txt is empty")
     return lines
-print(read_notes())  # ['Note 1', 'Note 2', 'Note 3']  <- Not a trap!
-# # 7) 2-Mark Twist Logic: Implement safe_collect_unique(stream)
-# # Rules:
-# # - Consume any single-use iterable/generator once safely
-# # - Skip None and blank/whitespace-only strings
-# # - Deduplicate while preserving first-seen order
-# # - Do not mutate the caller's input
-# def safe_collect_unique(stream):
-#     # TODO: apni logic yahan likho
-#     raise NotImplementedError
+# print(read_notes())  # ['Note 1', 'Note 2', 'Note 3']  <- Not a trap!
+# 7) 2-Mark Twist Logic: Implement safe_collect_unique(stream)
+# Rules:
+# - Consume any single-use iterable/generator once safely
+# - Skip None and blank/whitespace-only strings
+# - Deduplicate while preserving first-seen order
+# - Do not mutate the caller's input
+def safe_collect_unique(stream):
+    result = []
+    seen = set()
+
+
+    for item in stream:
+        if item is None:
+            continue
+        if isinstance(item, str) and not item.strip():
+            continue
+
+        
+        if item not in seen:
+            seen.add(item)
+            result.append(item)
+
+    return result
+data = [1, 2, 2, None, 3, "", " ", 1, 4]
+
+print(safe_collect_unique(data))
+    # TODO: apni logic yahan likho
+    # raise NotImplementedError
+
+stream = (x for x in [10, 20, 10, None, 30, 20])
+
+print(safe_collect_unique(stream))
+
+words = ["Python", "Java", "Python", None, " ", "C++", "Java"]
+
+print(safe_collect_unique(words))
