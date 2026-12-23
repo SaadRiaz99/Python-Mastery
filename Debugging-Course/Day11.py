@@ -1,15 +1,17 @@
-actions = []
-y :list= [10, 20, 30]
-for x in y:
-    actions.append(lambda: y | y*2)
-y = 10
-x = 99
-print([fn() for fn in actions])  # [99, 99, 99]
+# actions = []
+# y :list= [10, 20, 30]
+# for x in y:
+#     actions.append(lambda: y | y*2)
+# y = 10
+# x = 99
+# print([fn() for fn in actions])  # [99, 99, 99]
 
-#
-actions = [lambda val=x: val for x in [10, 20, 30]]
-print([fn() for fn in actions])  # [10, 20, 30]
+# #
+# actions = [lambda val=x: val for x in [10, 20, 30]]
+# print([fn() for fn in actions])  # [10, 20, 30]
 
 callbacks = []
-for factor in [1, 2, 3]:
+for factor in [1, 2 , 3]:
     callbacks.append(lambda n: n * factor)
+
+print([fn(0) for fn in callbacks])  # [30, 30, 30]  <- Not a trap!
