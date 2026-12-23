@@ -1,0 +1,11 @@
+actions = []
+y :list= [10, 20, 30]
+for x in y:
+    actions.append(lambda: y | y*2)
+y = 10
+x = 99
+print([fn() for fn in actions])  # [99, 99, 99]
+
+#
+actions = [lambda val=x: val for x in [10, 20, 30]]
+print([fn() for fn in actions])  # [10, 20, 30]
