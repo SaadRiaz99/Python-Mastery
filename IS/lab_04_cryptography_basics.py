@@ -1,4 +1,4 @@
 """Lab 4: Cryptography Basics (IS LAB MANUAL SZ.pdf)."""
 
-message = 'HELLO'
+message = 'Saad Bin Riaz'
 print('Encrypted Message:', message[::-1])
