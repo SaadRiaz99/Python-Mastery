@@ -2,5 +2,5 @@
 
 import hashlib
 
-msg = 'Hello'
+msg = 'Saad Bin Riaz'
 print(hashlib.sha256(msg.encode()).hexdigest())
