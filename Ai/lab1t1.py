@@ -1,3 +1,5 @@
+import numpy as np
+
 data = {
     "name" : "Saad Bin Riaz",
     "Age" : 19,
