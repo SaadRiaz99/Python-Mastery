@@ -13,5 +13,8 @@ data = {
         },
 }
 # data["Owner"]["name"] = "Saad Bin Riaz"
-print(data["Owner"]["name"], data["Owner"]["Age"])
-print(data["Employee"]["name"], data["Employee"]["Age"])
+# 
+listi = [ 1 , 2 , 5]
+listi.append(4)
+listi.add(1,3)
+print(listi)

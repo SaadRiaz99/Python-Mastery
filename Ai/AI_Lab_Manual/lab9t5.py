@@ -6,6 +6,6 @@ def count_vowels(text):
     return sum(1 for char in text if char in vowels)
 
 
-sample_text = "Hello World"
+sample_text = "Saad Bin Riaz"
 vowel_count = count_vowels(sample_text)
 print(f"Number of vowels in '{sample_text}': {vowel_count}")

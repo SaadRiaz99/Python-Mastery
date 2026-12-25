@@ -1,5 +1,6 @@
 """Lab 10, Pandas Program 5: Add two Series with the same indices."""
 
+
 import pandas as pd
 
 fruits = ['apples', 'oranges', 'cherries', 'pears']
