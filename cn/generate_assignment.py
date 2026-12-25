@@ -219,7 +219,7 @@ def create_assignment():
 
     # Members Table / Centered text box
     members = [
-        "Saad Bin Riaz  (BAI-25F-035)",
+        "Saad Bin Riaz",
         "Umair Hayat  (BAI-25F-033)",
         "Ayesha Zahid  (BAI-25F-026)",
         "Laiba Ameer  (BAI-25F-001)"
