@@ -1,5 +1,4 @@
 print("Name: Saad Bin Riaz")
-print("ID: BAI-25F-035")
 print("Task 1 - Daily Life Data and Types")
 print("Sample daily-life data:")
 
