@@ -1,6 +1,5 @@
 """
 please print("Saad Bin Riaz")
-print("BAI-25F-035")
 on all file adn than start task all file commit acc to their task like lab4task1
 """
 Task 1 — Build and Display Both Ways
