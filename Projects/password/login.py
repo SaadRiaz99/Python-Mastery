@@ -1,7 +1,6 @@
 import string
 
 print("Saad Bin Riaz")
-print("BAI-25F-035")
 username = "admin"
 password = "admin123"
 input_username = str(input("Enter your username: "))
